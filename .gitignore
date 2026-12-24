@@ -10,3 +10,10 @@ vector_store/
 frontend/node_modules/
 frontend/dist/
 package-lock.json
+.copilot-azure/
+
+# Local Netlify folder
+.netlify
+node_modules/
+.agents/
+.mcp.json
