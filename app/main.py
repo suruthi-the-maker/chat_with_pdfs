@@ -84,8 +84,13 @@ app.add_middleware(
 )
 
 
-@app.get("/health")
+@app.get("/")
 def health():
+    return {"status": "ok", "service": "chat-with-pdfs"}
+
+
+@app.get("/health")
+def health_check():
     return {"status": "ok", "service": "chat-with-pdfs"}
 
 
