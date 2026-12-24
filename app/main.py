@@ -8,6 +8,7 @@ from dotenv import load_dotenv
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
 
 load_dotenv(override=True)
 
@@ -83,7 +84,7 @@ app.add_middleware(
 )
 
 
-@app.get("/")
+@app.get("/health")
 def health():
     return {"status": "ok", "service": "chat-with-pdfs"}
 
@@ -341,3 +342,8 @@ def gaps(document_id: Optional[int] = None):
 @app.get("/analytics")
 def analytics(document_id: Optional[int] = None):
     return get_analytics(document_id)
+
+
+frontend_dist = Path(__file__).resolve().parent.parent / "frontend" / "dist"
+if frontend_dist.exists():
+    app.mount("/", StaticFiles(directory=str(frontend_dist), html=True), name="frontend")
